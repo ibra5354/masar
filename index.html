@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار | مشروع التخرج</title>
+<meta name="claude:search" content="صفحة مشروع تخرج في الهندسة الصناعية عن تحليل وتوقّع حجم المرور بالساعة بنموذج SARIMA، ومنصة «مسار» لمحاكاة شبكة طرق جازان. صفحة عربية داكنة بلون أخضر وذهبي، يمر فيها طريق مرسوم بمحطات للبيانات والتحليل والنموذج والمنصة، مع لقطات من المنصة وفيلم قصير. تشبه صفحة هبوط أو ملف أعمال لمشروع بحثي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a graduation project shown with pride, calm and exact
+   IDEA   the project is a route (مسار): one road runs through the page, each stop is a stage of the work
+   PICTURE the hero road with four stations carrying the key figures, a car travelling it
+   COLOUR MASAR brand: deep road green, mint for the network, sand gold for results, rose for limits
+   TYPE   IBM Plex Sans Arabic 700 for titles and figures, 400/500 for text
+   LAYOUT title across the top, road full-bleed beneath; below, bands that alternate text and image; phone stacks */
+:root{color-scheme:dark;--bg:#0E2420;--bg2:#112B26;--card:#163731;--line:#2A5249;--ink:#F3F0E7;--mute:#A9BDB5;--mint:#8FD9AE;--gold:#D8BE7E;--rose:#E9A88F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--mint)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.2;margin:0 0 18px;font-weight:700;text-wrap:balance}
+h3{font-size:22px;line-height:1.35;margin:0 0 8px;font-weight:700}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent}
+.btn.pri{background:var(--mint);color:#0B1D1A;border-color:var(--mint)}
+.btn:hover{border-color:var(--mint)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(14,36,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.logo small{font-size:12px;color:var(--gold);letter-spacing:.2em;font-weight:600}
+.nav nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav nav a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px}
+.nav nav a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:700px){.nav nav{display:none}.nav .btn{margin-inline-start:auto}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1C4A3F"/><path d="M7 26c6 0 7-9 12-9s6-7 9-8" stroke="#8FD9AE" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M7 20c4 0 5-6 9-7" stroke="#D8BE7E" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>مسار <small>MASAR</small></a>
+  <nav aria-label="أقسام الصفحة"><a href="#film">الفكرة</a><a href="#platform">المنصة</a><a href="#next">الخطوة القادمة</a><a href="#team">الفريق</a></nav>
+  <a class="btn pri" href="https://masar-operations-lab.goatfrenkie.chatgpt.site" target="_blank" rel="noopener">جرّب المنصة</a>
+</div></header>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,80px);overflow:hidden}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.12;margin:0;font-weight:700;max-width:15ch;text-wrap:balance}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:46ch;margin:0 0 20px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.road{position:relative;height:clamp(300px,34vw,420px);margin-top:12px}
+.road svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.road text{font-family:'IBM Plex Sans Arabic',sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:6px}
+.meta{display:flex;gap:10px 28px;flex-wrap:wrap;font-size:15px;color:var(--mute);padding-block:18px 36px;border-top:1px solid var(--line)}
+.meta b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr;gap:18px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>هل نقدر نتوقّع زحمة الطريق قبل أن تحدث؟</h1>
+      <div>
+        <p class="lead">مشروع تخرج يجمع التحليل الإحصائي متعدد المتغيرات ونماذج السلاسل الزمنية لتوقّع حجم المرور ساعة بساعة، ويحوّلها إلى «مسار»: منصة تفاعلية لمحاكاة شبكة طرق جازان.</p>
+        <div class="ctas"><a class="btn pri" href="https://masar-operations-lab.goatfrenkie.chatgpt.site" target="_blank" rel="noopener">افتح منصة مسار</a><a class="btn" href="#film">شاهد المشروع في دقيقة</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="road" aria-label="رسم لطريق يمر بأربع محطات: السؤال، التحليل، النموذج، والمنصة مسار"><svg id="road"></svg></div>
+  <div class="wrap"><div class="meta"><span><b>جامعة جازان</b> · كلية الهندسة وعلوم الحاسب</span><span>قسم <b>الهندسة الصناعية</b></span><span>مشروع التخرج <b class="num">2026</b></span><span>بإشراف <b class="ltr">Dr. Alaa Masrahi</b></span></div></div>
+</section>
+
+<style>
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center}
+.film video{width:100%;border-radius:20px;border:1px solid var(--line);background:#000;aspect-ratio:4/5}
+.why{display:grid;gap:18px;margin-top:26px}
+.why div{padding-inline-start:18px;border-inline-start:2px solid var(--line)}
+.why b{display:block;font-size:19px}
+@media(max-width:760px){.film{grid-template-columns:1fr}.film video{max-width:420px;margin-inline:auto}}
+</style>
+<section class="band alt" id="film"><div class="wrap film">
+  <div>
+    <h2>الزحمة لها إيقاع يومي، والسؤال هل نقدر نقرأه</h2>
+    <p class="mute">حجم المرور يتكرر بأنماط يومية وأسبوعية. إذا عرفنا هذا الإيقاع، نقدر نخطط له بدل ما نتفاجأ فيه.</p>
+    <div class="why">
+      <div><b>التخطيط المروري</b><span class="mute">توقّع الذروات قبل وقوعها.</span></div>
+      <div><b>إدارة الموارد</b><span class="mute">توزيع الموارد التشغيلية ساعة بساعة.</span></div>
+      <div><b>دعم القرار</b><span class="mute">قرارات مبنية على أرقام وتوقعات، لا على التخمين.</span></div>
+    </div>
+  </div>
+  <figure style="margin:0"><video src="masar-film.mp4" poster="poster.webp" controls playsinline muted preload="none"></video><figcaption class="note" style="margin-top:8px">ملخص المشروع في 36 ثانية</figcaption></figure>
+</div></section>
+
+<style>
+.plat .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.plat .row.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.plat .row.rev .shot,.plat .row.rev .pair{order:2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(143,217,174,.08);border:1px solid var(--line)}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.pair{display:grid;gap:12px}
+.pair img{border-radius:14px;border:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:baseline}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0B1D1A;font-weight:700;display:grid;place-items:center;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,64px)}
+.gal figure{margin:0}
+.gal figcaption{margin-top:10px}
+@media(max-width:860px){.plat .row,.plat .row.rev{grid-template-columns:1fr}.plat .row.rev .shot,.plat .row.rev .pair{order:0}.gal{grid-template-columns:1fr}}
+</style>
+<section class="band plat" id="platform"><div class="wrap">
+  <h2>«مسار»: غرفة عمليات مرورية لجازان</h2>
+  <p class="mute" style="max-width:62ch">حوّلنا الإطار الإحصائي إلى منصة ويب تفاعلية مبنية على خرائط <span class="ltr">OpenStreetMap</span>: تشاهد الحركة على الشبكة، وتجرّب تغييرًا، وتفهم النتيجة.</p>
+  <a class="btn pri" href="https://masar-operations-lab.goatfrenkie.chatgpt.site" target="_blank" rel="noopener">افتح المنصة الآن</a>
+
+  <div class="row">
+    <div class="shot"><img src="ops.webp" width="1600" height="875" alt="شاشة غرفة العمليات في منصة مسار مع ساعة المحاكاة ومؤشرات متوسط زمن الرحلة وعدد المنتظرين" loading="lazy"></div>
+    <div>
+      <h3>غرفة العمليات</h3>
+      <p class="mute">محاكاة مستمرة بتوقيت جازان على شبكة طرق حقيقية، بمؤشرات حيّة لزمن الرحلات والمنتظرين، وفترات جاهزة للتجربة مثل أمطار العصر.</p>
+      <div class="chips"><span><span class="num">1,775</span> عقدة</span><span><span class="num">3,411</span> مقطعًا اتجاهيًا</span></div>
+    </div>
+  </div>
+
+  <div class="row rev">
+    <div class="map"><img src="map.webp" width="1400" height="1034" alt="خريطة شبكة طرق جازان في منصة مسار بخطوط فيروزية على خلفية داكنة، مع أسماء الأحياء" loading="lazy"></div>
+    <div>
+      <h3>شبكة جازان، مقطعًا مقطعًا</h3>
+      <p class="mute">ابحث عن أي طريق واتجاه، وشاهد حالة كل مقطع بألوان السرعة، وحرّك الزمن لترى كيف تتطور الشبكة.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="pair"><img src="scn-table.webp" width="1400" height="340" alt="جدول مقارنة مقطع طريق الملك فهد بين المرجع والسيناريو" loading="lazy"><img src="scn-maps.webp" width="1400" height="602" alt="خريطتان متجاورتان لشبكة جازان: المرجع والسيناريو في اللحظة نفسها" loading="lazy"></div>
+    <div>
+      <h3>مختبر السيناريوهات</h3>
+      <p class="mute">اختبر أثر التغيير قبل تطبيقه.</p>
+      <ol class="steps"><li>اختر الطريق والوقت.</li><li>أضف حدثًا: مطر، إغلاق، أو حادث.</li><li>قارن الأداء بين المرجع والسيناريو.</li></ol>
+      <p class="note" style="margin-top:12px">في المثال: حادث يخفّض سعة مقطع على طريق الملك فهد من <span class="num">2,340</span> إلى <span class="num">585</span> مركبة/ساعة.</p>
+    </div>
+  </div>
+
+  <div class="gal">
+    <figure><div class="shot"><img src="lab.webp" width="1400" height="853" alt="المختبر التحليلي في منصة مسار لرفع ملف بيانات مرورية ساعية وفحصه" loading="lazy"></div><figcaption><b>المختبر التحليلي.</b> <span class="mute">ارفع بيانات مرور ساعية بصيغة <span class="ltr">CSV</span> أو <span class="ltr">XLSX</span>، وافحصها، واستعرض التنبؤ.</span></figcaption></figure>
+    <figure><div class="shot"><img src="method.webp" width="1400" height="766" alt="صفحة المنهجية والمصادر في منصة مسار" loading="lazy"></div><figcaption><b>المنهجية والمصادر.</b> <span class="mute">كل رقم له حساب، وكل افتراض معلن.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.next ol{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:n}
+.next li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:baseline;font-size:18px}
+.next li::before{counter-increment:n;content:counter(n);font-size:28px;font-weight:700;color:var(--gold)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:18px}
+.team div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.team b{display:block;direction:ltr;text-align:right;font-size:19px}
+.team span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.next{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="next"><div class="wrap next">
+  <div>
+    <h2>الطريق القادم: بيانات جازان الحقيقية</h2>
+    <p class="mute">الخطوة التالية لتطبيق الإطار على طرق المنطقة:</p>
+  </div>
+  <ol>
+    <li>جمع عدّ مروري ساعي ومتصل من طرق جازان.</li>
+    <li>إضافة متغيرات الطقس والتقويم المحلية.</li>
+    <li>إعادة معايرة النموذج والتحقق المستقل عبر فترات ومواقع مختلفة.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+  <h2>الفريق</h2>
+  <div class="team">
+    <div><b>Abdullah Tawhari</b><span>فريق المشروع</span></div>
+    <div><b>Ibrahim Alezi</b><span>فريق المشروع</span></div>
+    <div><b>Naif Suhluli</b><span>فريق المشروع</span></div>
+    <div style="border-color:var(--gold)"><b>Dr. Alaa Masrahi</b><span>المشرف</span></div>
+  </div>
+  <p class="mute" style="margin-top:22px">قسم الهندسة الصناعية، كلية الهندسة وعلوم الحاسب، جامعة جازان. التقرير الكامل متاح عند الطلب.</p>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px 36px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+</style>
+<footer><div class="wrap">
+  <span>مسار · <span class="ltr">MASAR</span> · مشروع التخرج <span class="num">2026</span></span>
+  <span>البيانات: <a href="https://doi.org/10.24432/C5X60B" target="_blank" rel="noopener">Hogue (2019), UCI Machine Learning Repository</a> · الخرائط: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
+</div></footer>
+
+<script>
+{
+  const svg=document.getElementById('road'), NS='http://www.w3.org/2000/svg';
+  const st=[[.14,'السؤال','هل نتوقّع الزحمة؟'],[.39,'التحليل','متعدد المتغيرات'],[.63,'SARIMA','سلاسل زمنية'],[.86,'مسار','منصة لشبكة جازان']];
+  let path,car,L=0,raf;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(){
+    const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H) return;
+    const y0=H*.78,y1=H*.24;
+    const d=`M ${W+40} ${y0} C ${W*.72} ${y0}, ${W*.68} ${H*.5}, ${W*.5} ${H*.5} S ${W*.24} ${y1}, -40 ${y1}`;
+    const sw=Math.max(34,Math.min(64,W*.05));
+    let s=`<path d="${d}" stroke="#8FD9AE" stroke-opacity=".14" stroke-width="${sw}" fill="none" stroke-linecap="round"/><path id="rp" d="${d}" stroke="#D8BE7E" stroke-opacity=".6" stroke-width="3" stroke-dasharray="20 18" fill="none"/>`;
+    svg.innerHTML=s; path=svg.querySelector('#rp'); L=path.getTotalLength();
+    const fs=W<520?13:15, big=W<520?20:28;
+    st.forEach(([f,n,lab],i)=>{
+      const p=path.getPointAtLength(L*(W<520?[.17,.4,.62,.84][i]:f)); const up=i%2===0; const tx=Math.min(Math.max(p.x,W<520?60:70),W-(W<520?60:70));
+      const ty=up?p.y-sw/2-18:p.y+sw/2+big+6;
+      const anchor=W<520?'middle':'middle';
+      s+=`<circle cx="${p.x}" cy="${p.y}" r="${W<520?7:9}" fill="#0E2420" stroke="#D8BE7E" stroke-width="3"/>
+        <text x="${tx}" y="${up?ty-fs-6:ty}" text-anchor="${anchor}" font-size="${big}" font-weight="700" fill="${i===1?'#D8BE7E':'#F3F0E7'}" direction="ltr">${n}</text>
+        <text x="${tx}" y="${up?ty:ty+fs+8}" text-anchor="${anchor}" font-size="${fs}" fill="#A9BDB5">${lab}</text>`;
+    });
+    s+=`<g id="car"><circle r="${W<520?9:12}" fill="#8FD9AE"/><circle r="${W<520?20:26}" fill="none" stroke="#8FD9AE" stroke-opacity=".35" stroke-width="2"/></g>`;
+    svg.innerHTML=s; path=svg.querySelector('#rp'); L=path.getTotalLength(); car=svg.querySelector('#car');
+    place(reduce?.86:0);
+  }
+  function place(f){const p=path.getPointAtLength(L*f);car.setAttribute('transform',`translate(${p.x} ${p.y})`);}
+  const ro=new ResizeObserver(draw); ro.observe(svg); draw();
+  if(!reduce){
+    const T=9000; let t0=null;
+    const tick=t=>{if(t0===null)t0=t;const k=((t-t0)%T)/T;const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;if(path){place(.04+.92*e);path.style.strokeDashoffset=String(-(t/40)%38)}raf=requestAnimationFrame(tick)};
+    raf=requestAnimationFrame(tick);
+  }
+}
+</script>
+</body>
+</html>
